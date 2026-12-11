@@ -27,9 +27,9 @@ Read the vault's `CLAUDE.md` or `AGENTS.md` before writing. Folder layout, file 
 ## 4. Write the doc
 
 - Markdown, with Obsidian wikilinks (`[[Folder/Note]]`) between notes in the vault and ordinary links to anything outside it.
-- **Tables of data:** a CSV file next to the note, embedded with `![[file.csv]]`. The site shows it as a table with the first row as the header. Small tables can be plain Markdown.
+- **Tables:** Markdown tables. For a table made of notes, such as every project with its status, write an Obsidian Base and embed it with `![[Name.base]]`. Quartz renders Bases the way Obsidian does.
 - **Diagrams:** ` ```mermaid ` code blocks.
-- **Interactive or custom-designed pages:** a self-contained `.html` file next to the note, with its CSS and JavaScript inline, linked from the note with `[[name.html]]`. The site serves it as its own page. There is nowhere to save data between visits.
+- Vaults hold Markdown only. Don't add HTML pages or CSV files to a vault. If the user wants an interactive page, ask where it should go.
 - Never put credentials or secrets in a vault.
 
 ## 5. Commit, push and open the PR
