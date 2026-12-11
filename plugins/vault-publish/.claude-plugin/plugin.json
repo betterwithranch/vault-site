@@ -1,0 +1,5 @@
+{
+  "name": "vault-publish",
+  "version": "1.0.0",
+  "description": "Write documents into an Obsidian vault repo and return the PR's preview-site link, instead of making Claude artifacts."
+}

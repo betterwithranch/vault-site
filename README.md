@@ -36,6 +36,28 @@ Links to notes in another vault repo show as missing pages.
 
 `quartz.config.yaml` holds only changes from Quartz's defaults: no analytics, `CLAUDE.md` and `AGENTS.md` hidden, dates from frontmatter only, no RSS, social images or footer.
 
+## Claude Code plugin
+
+This repo is also a Claude Code plugin marketplace. Its `vault-publish` plugin has one skill, `publish-to-vault`. It tells agents to write documents into a vault repo as a pull request and to give you the PR's preview URL, instead of making a Claude artifact.
+
+Install it once, at user level:
+
+```
+/plugin marketplace add betterwithranch/vault-site
+/plugin install vault-publish@vault-site
+```
+
+The skill doesn't know which vaults you have. Name them in your user-level `CLAUDE.md`, for example:
+
+```markdown
+## Documents
+
+Write documents to a vault repo with the publish-to-vault skill, not as Claude artifacts.
+
+- Work A topics: owner/work-a-vault
+- Everything else: owner/main-vault
+```
+
 ## Changing the build
 
 Vaults pin a release branch (`v1`), which only moves when you choose to. To change the build or upgrade Quartz:

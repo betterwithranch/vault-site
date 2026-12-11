@@ -1,0 +1,12 @@
+{
+  "name": "vault-site",
+  "owner": { "name": "betterwithranch" },
+  "description": "Claude Code plugins for vault sites built with vault-site.",
+  "plugins": [
+    {
+      "name": "vault-publish",
+      "source": "./plugins/vault-publish",
+      "description": "Write documents into an Obsidian vault repo and return the PR's preview-site link, instead of making Claude artifacts."
+    }
+  ]
+}
