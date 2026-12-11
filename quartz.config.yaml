@@ -1,0 +1,32 @@
+# Shared settings for every vault site. build.sh adds each site's title and URL.
+# Only changes from Quartz's defaults belong here.
+extends: default
+configuration:
+  # Vault sites are private: no third-party analytics.
+  analytics: null
+  ignorePatterns:
+    - private
+    - templates
+    - Templates
+    - .obsidian
+    - "**/CLAUDE.md"
+    - "**/AGENTS.md"
+  contentIndex:
+    enableRSS: false
+plugins:
+  # Dates come from frontmatter only. The build copies notes out of Git,
+  # so Git and filesystem dates would all read as the build time.
+  - source: "@quartz-community/created-modified-date"
+    options:
+      priority:
+        - frontmatter
+  # Social preview images are not needed behind Access.
+  - source: "@quartz-community/og-image"
+    enabled: false
+  - source: "@quartz-community/tag-list"
+    enabled: true
+  - source: "@quartz-community/footer"
+    enabled: false
+  # Cloudflare Pages sets the domain; a CNAME file is not used.
+  - source: "@quartz-community/cname"
+    enabled: false
