@@ -27,10 +27,14 @@ Put Cloudflare Access in front of every vault site, covering the `pages.dev` add
 
 1. Clones the pinned Quartz release (`QUARTZ_VERSION` in `build.sh`).
 2. Copies the vault's notes to `content/<VAULT_PREFIX>/`, so vault-absolute wikilinks such as `[[30 Work/Projects/Example Project/Overview]]` resolve. `.git`, `.obsidian`, `.claude` and `.github` are skipped.
-3. Writes a home page listing each folder's `Overview` note, unless the vault has a root `index.md`.
-4. Builds with `quartz.config.yaml`, which extends Quartz's defaults.
+3. Replaces each CSV embed, `![[data.csv]]`, with a table. The first row is the header. A plain link, `[[data.csv]]`, still downloads the file.
+4. Writes a home page listing each folder's `Overview` note, unless the vault has a root `index.md`.
+5. Builds with `quartz.config.yaml`, which extends Quartz's defaults.
+6. Keeps `.html` files from the vault as standalone pages, with their own scripts and styles. A link such as `[[report.html]]` opens the page.
 
 Links to notes in another vault repo show as missing pages.
+
+Mermaid diagrams in ` ```mermaid ` code blocks render as diagrams. Quartz does this without extra settings.
 
 ## Shared settings
 

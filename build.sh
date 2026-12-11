@@ -40,6 +40,9 @@ tar -C "$VAULT_DIR" \
   --exclude=./node_modules --exclude=./public \
   -cf - . | tar -C "$DEST_DIR" -xf -
 
+# Show embedded CSV files (![[data.csv]]) as tables.
+node "$BUILDER_DIR/lib/csv-embeds.mjs" "$CONTENT_DIR"
+
 # A home page, unless the vault has one at its root.
 if [ ! -f "$CONTENT_DIR/index.md" ]; then
   INDEX_TITLE="$SITE_TITLE"
@@ -78,6 +81,9 @@ npm ci --no-audit --no-fund --loglevel=error
 npx quartz plugin install
 npx quartz plugin install --from-config
 npx quartz build --directory content --output public
+
+# Keep HTML files from the vault as standalone pages.
+node "$BUILDER_DIR/lib/html-pages.mjs" "$QUARTZ_DIR/public"
 
 rm -rf "$OUTPUT_DIR"
 mv "$QUARTZ_DIR/public" "$OUTPUT_DIR"
