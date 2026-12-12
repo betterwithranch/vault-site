@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # Build an Obsidian vault repo into a Quartz site.
 #
-# Run from the root of a vault repo (Cloudflare Pages does this). The vault
-# repo needs no Quartz files: this script fetches a pinned Quartz release,
-# copies the vault's notes into it, and writes the site to ./public.
+# Run from the root of a vault repo (Cloudflare Pages or Workers Builds does
+# this). The vault repo needs no Quartz files: this script fetches a pinned
+# Quartz release, copies the vault's notes into it, and writes the site to
+# ./public. On Workers Builds it also writes the wrangler.jsonc that serves
+# ./public, unless the vault repo has its own.
 #
 # Settings (environment variables, all optional):
 #   VAULT_PREFIX    Path this repo has inside the main vault, such as
@@ -94,3 +96,25 @@ rm -rf "$OUTPUT_DIR"
 mv "$QUARTZ_DIR/public" "$OUTPUT_DIR"
 rm -rf "$WORK_DIR"
 echo "vault-site: wrote $OUTPUT_DIR"
+
+# Workers Builds runs `wrangler deploy` or `wrangler preview` next, which
+# need a Worker config. Workers Builds sets the Worker's name itself.
+if [ "${WORKERS_CI:-}" = "1" ] \
+  && [ ! -e "$VAULT_DIR/wrangler.jsonc" ] \
+  && [ ! -e "$VAULT_DIR/wrangler.json" ] \
+  && [ ! -e "$VAULT_DIR/wrangler.toml" ]; then
+  WORKER_NAME="$(basename "$VAULT_DIR" | tr 'A-Z' 'a-z' | tr -c 'a-z0-9\n' '-')"
+  cat > "$VAULT_DIR/wrangler.jsonc" <<EOF
+{
+  "name": "$WORKER_NAME",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./${OUTPUT_DIR#"$VAULT_DIR"/}",
+    "not_found_handling": "404-page"
+  },
+  "preview_urls": true,
+  "previews": {}
+}
+EOF
+  echo "vault-site: wrote $VAULT_DIR/wrangler.jsonc"
+fi
