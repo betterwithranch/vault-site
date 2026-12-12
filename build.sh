@@ -108,6 +108,7 @@ if [ "${WORKERS_CI:-}" = "1" ] \
 {
   "name": "$WORKER_NAME",
   "compatibility_date": "2026-12-01",
+  "workers_dev": true,
   "assets": {
     "directory": "./${OUTPUT_DIR#"$VAULT_DIR"/}",
     "not_found_handling": "404-page"
