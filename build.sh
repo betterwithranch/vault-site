@@ -10,6 +10,9 @@
 #                   "30 Work/Projects". Notes are placed there so
 #                   vault-absolute wikilinks resolve. Empty for a root vault.
 #   SITE_TITLE      Site title. Defaults to the repo folder name.
+#   HOME_NOTE       Note to use as the home page, as a path from the repo
+#                   root without .md, such as "Home". Defaults to a list of
+#                   each folder's Overview note.
 #   QUARTZ_VERSION  Quartz release tag. Defaults to the pinned version below.
 #   OUTPUT_DIR      Where the site is written. Defaults to ./public.
 set -euo pipefail
@@ -21,6 +24,8 @@ VAULT_PREFIX="${VAULT_PREFIX:-}"
 VAULT_PREFIX="${VAULT_PREFIX#/}"
 VAULT_PREFIX="${VAULT_PREFIX%/}"
 SITE_TITLE="${SITE_TITLE:-$(basename "$VAULT_DIR")}"
+HOME_NOTE="${HOME_NOTE:-}"
+HOME_NOTE="${HOME_NOTE%.md}"
 OUTPUT_DIR="${OUTPUT_DIR:-$VAULT_DIR/public}"
 WORK_DIR="$(mktemp -d)"
 QUARTZ_DIR="$WORK_DIR/quartz"
@@ -45,7 +50,13 @@ if [ ! -f "$CONTENT_DIR/index.md" ]; then
   INDEX_TITLE="$SITE_TITLE"
   {
     printf -- '---\ntitle: "%s"\n---\n\n' "${INDEX_TITLE//\"/\\\"}"
-    if [ -n "$VAULT_PREFIX" ] && [ -f "$DEST_DIR/index.md" ]; then
+    if [ -n "$HOME_NOTE" ]; then
+      if [ ! -f "$DEST_DIR/$HOME_NOTE.md" ]; then
+        echo "vault-site: HOME_NOTE '$HOME_NOTE' is not a note in this repo" >&2
+        exit 1
+      fi
+      printf -- '![[%s]]\n' "${VAULT_PREFIX:+$VAULT_PREFIX/}$HOME_NOTE"
+    elif [ -n "$VAULT_PREFIX" ] && [ -f "$DEST_DIR/index.md" ]; then
       printf -- '![[%s/index]]\n' "$VAULT_PREFIX"
     else
       printf -- '## Projects\n\n'
